@@ -35,10 +35,10 @@ from oaGuiElements.Core.input.slider_value.Core.slider_value import BuilderSlide
 from oaGuiElements.Core.Knobs.knob.Core.knob import BuilderKnobCreator
 from oaGuiElements.Core.metering.meter_bar.Core.meter_bar import BuilderMeterBarCreator
 from oaGuiElements.Core.metering.meter_needle.Core.meter_needle import BuilderMeterNeedleCreator
-from oaGuiElements.Core.panels.panel_creator import BuilderPanelCreator
-from oaGuiElements.Core.panels.panel_generator import PanelGenerator
-from oaGuiElements.Core.panels.panel_screw.screw_generator import ScrewGenerator
-from oaGuiElements.Core.panels.tiled_panel_generator import TiledPanelGenerator
+from oaGuiElements.Core.panels.Core.panel_creator import BuilderPanelCreator
+from oaGuiElements.Core.panels.Core.panel_generator import PanelGenerator
+from oaGuiElements.Core.panels.panel_screw.Core.screw_generator import ScrewGenerator
+from oaGuiElements.Core.panels.Core.tiled_panel_generator import TiledPanelGenerator
 from oaGuiElements.Core.special.circular_motion_displacement_potentiometer.Core.circular_motion_displacement_potentiometer import (
     BuilderCircularMotionDisplacementPotentiometerCreator,
 )

@@ -24,7 +24,7 @@ from oaGui.Workers.compositing.sync_behavior import SyncBehavior
 
 # --- Standard Debug Logging Setup ---
 from oaLogging.Methods.matrix_gate import is_debug_allowed
-from oaOchestration.Core.path_initializer import (
+from oaGui.Core.path_initializer import (
     GLOBAL_PROJECT_ROOT,
 )  # Import GLOBAL_PROJECT_ROOT
 

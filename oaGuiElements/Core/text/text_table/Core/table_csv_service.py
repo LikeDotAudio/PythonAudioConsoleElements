@@ -8,7 +8,7 @@ import inspect
 import os
 import re
 
-import oaOchestration.Constants.project_paths as app_paths
+import oaGui.Constants.project_paths as app_paths
 from oaLogging.Methods.matrix_gate import matrix_log
 
 from .Table_CSV_check import TableCsvCheck

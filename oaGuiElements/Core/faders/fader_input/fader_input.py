@@ -16,7 +16,7 @@ app_constants = Config.get_instance()
 
 from oaGui.Methods.formatting.i18n_utils import get_text
 from oaGui.Workers.compositing.sync_behavior import SyncBehavior
-from oaOchestration.Methods.widget_event_binder import bind_variable_trace
+from oaGui.Methods.widget_event_binder import bind_variable_trace
 
 
 class BuilderFaderInputCreator(SyncBehavior):

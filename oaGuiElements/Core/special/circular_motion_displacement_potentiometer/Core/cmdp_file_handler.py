@@ -10,7 +10,7 @@ from tkinter import filedialog
 import orjson
 from loguru import logger
 
-from oaOchestration.Constants.project_paths import GLOBAL_PROJECT_ROOT
+from oaGui.Constants.project_paths import GLOBAL_PROJECT_ROOT
 
 
 class CMDPFileHandler:

@@ -23,7 +23,7 @@ from oaGui.Workers.compositing.sync_behavior import SyncBehavior
 
 # --- Standard Debug Logging Setup ---
 from oaLogging.Methods.matrix_gate import is_debug_allowed
-from oaOchestration.Core.path_initializer import GLOBAL_PROJECT_ROOT
+from oaGui.Core.path_initializer import GLOBAL_PROJECT_ROOT
 from oaStyle.Core.style import DEFAULT_THEME, THEMES
 
 BUILDER_DEBUG = is_debug_allowed(system="UI", element="GUI_BUILDER")

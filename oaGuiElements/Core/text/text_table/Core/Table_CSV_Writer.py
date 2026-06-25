@@ -50,5 +50,5 @@ class TableCsvWriter:
             matrix_log("UI", "GUI_ELEMENTS", inspect.currentframe().f_code.co_name, f"✅ Successfully wrote table data to {file_path}", level="SUCCESS")
             return True
         except Exception as e:
-            from oaOchestration.safe_file_io import handle_file_write_error
+            from oaGui.safe_file_io import handle_file_write_error
             return handle_file_write_error(file_path, e)

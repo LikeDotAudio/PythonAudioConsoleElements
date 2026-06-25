@@ -18,7 +18,7 @@ from oaLogging.Methods.matrix_gate import matrix_log
 app_constants = Config.get_instance()  # Get the singleton instance
 
 from oaGui.Workers.compositing.sync_behavior import SyncBehavior
-from oaOchestration.Methods.widget_event_binder import bind_variable_trace
+from oaGui.Methods.widget_event_binder import bind_variable_trace
 
 # --- Global Scope Variables ---
 current_file = f"{os.path.basename(__file__)}"

@@ -48,5 +48,5 @@ class TableCsvReader:
             matrix_log("UI", "GUI_ELEMENTS", inspect.currentframe().f_code.co_name, f"✅ Successfully read {len(data)} rows from {file_path}", level="SUCCESS")
             return headers, data
         except Exception as e:
-            from oaOchestration.safe_file_io import handle_file_read_error
+            from oaGui.safe_file_io import handle_file_read_error
             return handle_file_read_error(file_path, e, fallback=(None, None))
