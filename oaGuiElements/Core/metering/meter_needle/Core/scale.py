@@ -15,13 +15,7 @@ from oaGuiElements.Core.metering.meter_needle.Core.constants import (
     SCALE_SUB_TICK_WIDTH,
 )
 
-try:
-    from oaRustCore.oa_procedural_art_rs import ProceduralArtEngine
-    _rust_engine = ProceduralArtEngine()
-    HAS_RUST = True
-except Exception as e:
-    logging.warning(f"oaGuiElements: ScaleDrawer fallback to Python: {e}")
-    HAS_RUST = False
+HAS_RUST = False
 
 from dataclasses import dataclass
 

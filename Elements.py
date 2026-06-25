@@ -19,8 +19,17 @@ GUI_ELEMENTS_DIR = PROJECT_ROOT / "oaGuiElements"
 WYSIWYG_ENTRY = PROJECT_ROOT / "oaGuiEditorWYSIWYG" / "Entry.py"
 
 def launch_wysiwyg(json_path):
-    print(f"Launching editor for: {json_path}")
-    env = os.environ.copy(); env["PYTHONPATH"] = str(PROJECT_ROOT); subprocess.Popen([sys.executable, str(WYSIWYG_ENTRY), str(json_path)], env=env)
+    print(f"Launching editor for: {json_path} in current process")
+    try:
+        from oaGuiEditorWYSIWYG.Entry import launch_editor
+        top = tk.Toplevel()
+        top.title(f"WYSIWYG Editor - {json_path.name}")
+        top.geometry("1200x800")
+        launch_editor(top, json_filepath=str(json_path))
+    except Exception as e:
+        print(f"Failed to launch editor: {e}")
+        import traceback
+        traceback.print_exc()
 
 # ==========================================
 # MOCK ENVIRONMENT FOR RENDERER
@@ -154,9 +163,34 @@ class ElementsShowcase(tk.Tk):
             frame = ttk.Frame(notebook)
             notebook.add(frame, text=j.name)
             
+            frame.json_path = j
+            frame.is_rendered = False
+        
+        # Bind the notebook tab changed event instead of frame visibility
+        notebook.bind("<<NotebookTabChanged>>", self.on_tab_changed)
+        
+        # Trigger an initial render for the first tab that gets selected by default
+        self.after(100, lambda n=notebook: self.on_tab_changed(type('Event', (), {'widget': n})))
+
+    def on_tab_changed(self, event):
+        notebook = event.widget
+        try:
+            tab_id = notebook.select()
+            if not tab_id: return
+            frame = notebook.nametowidget(tab_id)
+            if hasattr(frame, 'json_path') and not getattr(frame, 'is_rendered', False):
+                self.lazy_render(frame)
+        except Exception:
+            pass
+
+    def lazy_render(self, frame):
+        if not getattr(frame, 'is_rendered', False):
+            frame.is_rendered = True
+            
+            # Create UI elements lazily
             btn_frame = ttk.Frame(frame)
             btn_frame.pack(fill='x', pady=5)
-            ttk.Button(btn_frame, text="Edit in WYSIWYG", command=lambda p=j: launch_wysiwyg(p)).pack(side='right', padx=10)
+            ttk.Button(btn_frame, text="Edit in WYSIWYG", command=lambda p=frame.json_path: launch_wysiwyg(p)).pack(side='right', padx=10)
             
             canvas = tk.Canvas(frame, bg="#1a1a1a", highlightthickness=0)
             scrollbar_y = ttk.Scrollbar(frame, orient="vertical", command=canvas.yview)
@@ -171,7 +205,8 @@ class ElementsShowcase(tk.Tk):
             scrollbar_x.pack(side="bottom", fill="x")
             canvas.pack(side="left", fill="both", expand=True)
             
-            self.preview_json_inline(j, scrollable_frame)
+            # Use after() to ensure the UI updates before the heavy rendering
+            self.after(10, lambda: self.preview_json_inline(frame.json_path, scrollable_frame))
 
     def preview_json_inline(self, json_path, parent_widget):
         print(f"Loading: {json_path}")
@@ -195,13 +230,18 @@ class ElementsShowcase(tk.Tk):
             builder_class = WIDGET_REGISTRY[node_type]
             try:
                 builder_instance = builder_class()
+                
+                class SimpleMock:
+                    def __getattr__(self, name): return SimpleMock()
+                    def __call__(self, *args, **kwargs): return SimpleMock()
+
                 class DummyContext: 
                     def __init__(self):
-                        self.builder_instance = MagicMock()
-                        self.state_mirror_engine = MagicMock()
-                        self.subscriber_router = MagicMock()
+                        self.builder_instance = SimpleMock()
+                        self.state_mirror_engine = SimpleMock()
+                        self.subscriber_router = SimpleMock()
                         self.base_mqtt_topic_from_path = "mock/topic"
-                        self.app_instance = MagicMock()
+                        self.app_instance = SimpleMock()
                 
                 if hasattr(builder_class, 'make'):
                     res = builder_class.make(parent_widget, node_data, context=DummyContext())
@@ -215,14 +255,14 @@ class ElementsShowcase(tk.Tk):
                     frame = res
                 
                 if frame and hasattr(frame, 'pack'):
-                    frame.pack(side="top", anchor="nw", padx=2, pady=2)
+                    frame.pack(side="left", anchor="nw", padx=5, pady=5)
             except Exception as e:
                 print(f"Failed to render {node_type}: {e}")
                 import traceback
                 traceback.print_exc()
         else:
             container = tk.Frame(parent_widget, bg="#1a1a1a")
-            container.pack(side="top", fill="both", expand=True)
+            container.pack(side="left", fill="both", expand=True)
             for key, val in node_data.items():
                 if isinstance(val, dict):
                     self._render_node(val, container)

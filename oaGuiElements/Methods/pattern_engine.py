@@ -8,27 +8,13 @@ import logging
 
 from PIL import Image
 
-try:
-    from oaRustCore.oa_pattern_engine_rs import PatternEngine as RustPatternEngine
-    HAS_RUST = True
-except Exception as e:
-    logging.error(f"oaGuiElements: Failed to load Rust Pattern Engine: {e}")
-    HAS_RUST = False
-
-LOCAL_DEBUG = False
-
 class PatternEngine:
     """
-    High-performance procedural asset generator using Rust.
+    Pure Python procedural asset generator mock.
+    Replaced Rust dependency as per user request.
     """
     def __init__(self):
-        if HAS_RUST:
-            if LOCAL_DEBUG:
-                print("🎨🛠️🔗 [PATTERNS] Using PURE RUST engine.")
-            self._engine = RustPatternEngine()
-        else:
-            self._engine = None
-            logging.warning("oaGuiElements: Using legacy/missing pattern engine (No Rust).")
+        self._engine = None
 
     def generate_streaks(self, width: int, height: int, vertical: bool, sigma: float, seed: int):
         if self._engine:
